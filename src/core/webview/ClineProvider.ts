@@ -2209,6 +2209,11 @@ ${prompt}
 				: undefined
 		// kilocode_change end
 
+		// kilocode_change start - checkSpeechToTextAvailable
+		const { checkSpeechToTextAvailable } = await import("./speechToTextCheck")
+		const speechToTextAvailable = await checkSpeechToTextAvailable(this.providerSettingsManager, experiments)
+		// kilocode_change end - checkSpeechToTextAvailable
+
 		let cloudOrganizations: CloudOrganizationMembership[] = []
 
 		try {
@@ -2430,6 +2435,7 @@ ${prompt}
 			openRouterUseMiddleOutTransform,
 			featureRoomoteControlEnabled,
 			virtualQuotaActiveModel, // kilocode_change: Include virtual quota active model in state
+			speechToTextAvailable, // kilocode_change: Whether voice transcription is fully configured
 		}
 	}
 

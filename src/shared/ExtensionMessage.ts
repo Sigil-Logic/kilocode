@@ -133,6 +133,10 @@ export interface ExtensionMessage {
 		| "openInBrowser" // kilocode_change
 		| "acceptInput"
 		| "focusChatInput" // kilocode_change
+		| "stt:started" // kilocode_change: STT session started
+		| "stt:transcript" // kilocode_change: STT transcript update
+		| "stt:volume" // kilocode_change: STT volume level
+		| "stt:stopped" // kilocode_change: STT session stopped
 		| "setHistoryPreviewCollapsed"
 		| "commandExecutionStatus"
 		| "mcpExecutionStatus"
@@ -264,6 +268,10 @@ export interface ExtensionMessage {
 	slug?: string
 	success?: boolean
 	values?: Record<string, any>
+	sessionId?: string // kilocode_change: STT session ID
+	isFinal?: boolean // kilocode_change: STT transcript is final
+	level?: number // kilocode_change: STT volume level (0-1)
+	reason?: "completed" | "cancelled" | "error" // kilocode_change: STT stop reason
 	requestId?: string
 	promptText?: string
 	results?: { path: string; type: "file" | "folder"; label?: string }[]
@@ -527,6 +535,7 @@ export type ExtensionState = Pick<
 	featureRoomoteControlEnabled: boolean
 	virtualQuotaActiveModel?: { id: string; info: ModelInfo } // kilocode_change: Add virtual quota active model for UI display
 	showTimestamps?: boolean // kilocode_change: Show timestamps in chat messages
+	speechToTextAvailable?: boolean // kilocode_change: Whether voice transcription is fully configured (FFmpeg + OpenAI key)
 }
 
 export interface ClineSayTool {

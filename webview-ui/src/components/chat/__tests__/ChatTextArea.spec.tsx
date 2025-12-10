@@ -929,7 +929,6 @@ describe("ChatTextArea", () => {
 			})
 		})
 	})
-
 	// kilocode_change: skip because we have our own slash commands
 	describe.skip("slash command highlighting", () => {
 		const mockCommands = [
